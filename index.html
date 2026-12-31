@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>xTheBearx projects</title>
+<meta name="description" content="Bear Player, Bear Torrent, Bear PDF, Bear Harness and visual256: open projects by xTheBearx.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="mark" stroke-width="842.5" stroke-linejoin="round" paint-order="stroke" transform="translate(-5.12 -5.12) scale(.26112) translate(0 2000) scale(.1 -.1)"><path d="M6856 18163 c31 -60 126 -232 209 -383 582 -1052 661 -1314 672 -2231 l5 -396 -388 -7 c-1129 -20 -1825 -77 -2509 -207 -1174 -224 -2074 -654 -2731 -1306 l-128 -127 225 -47 c1029 -217 1594 -473 1880 -852 294 -390 254 -822 -131 -1406 -140 -213 -219 -315 -614 -796 -888 -1082 -1321 -1902 -1510 -2860 -49 -250 -117 -738 -105 -750 11 -9 449 196 845 396 890 449 1096 502 2116 545 l156 6 6 -73 c3 -41 10 -180 16 -309 134 -2975 610 -4618 1540 -5319 l83 -62 67 268 c268 1060 593 1664 1005 1871 438 219 950 -8 1985 -882 1342 -1134 2069 -1454 3410 -1501 85 -3 174 -8 198 -10 56 -6 69 -39 -164 396 -465 868 -567 1115 -643 1567 -45 263 -91 824 -91 1118 l0 41 698 6 c1239 11 1860 60 2597 203 1123 219 1964 689 2405 1344 l60 89 -33 5 c-606 101 -846 156 -1174 271 -856 298 -1193 787 -973 1410 71 200 228 425 795 1140 1165 1468 1557 2372 1631 3761 l7 127 -44 -26 c-351 -202 -1152 -643 -1244 -685 -814 -370 -1332 -301 -1636 220 -158 270 -214 566 -299 1583 -156 1860 -408 2665 -1044 3322 -177 183 -496 431 -496 386 0 -10 -7 -77 -15 -148 -88 -765 -210 -1161 -508 -1660 -94 -157 -687 -1050 -697 -1050 -4 0 -144 133 -311 296 -1507 1465 -2387 2094 -3493 2493 -496 180 -1263 336 -1649 336 l-39 0 58 -107z m3444 -4518 c1953 -198 3280 -1560 3392 -3484 126 -2166 -1486 -3870 -3667 -3875 -2501 -6 -4235 2528 -3398 4968 424 1235 1300 1966 2843 2372 l165 44 255 -5 c140 -2 325 -11 410 -20z"/></g>
+</defs></svg>
+
+<header class="hero">
+  <div class="intro">
+    <a class="site" href="https://github.com/xTheBearx">github.com/xTheBearx</a>
+    <div>
+      <h1>Desktop apps by xTheBearx</h1>
+      <p>A media player, a torrent client, a PDF editor and an FPGA code editor. Also <a href="#visual256">visual256</a>, a Python library that turns checksums into pictures.</p>
+    </div>
+    <p>The source for all five is on GitHub.</p>
+  </div>
+  <nav class="quad" aria-label="Apps">
+    <a href="#bear-player" style="background:var(--orange);color:#260d00">Bear Player</a>
+    <a href="#bear-torrent" style="background:var(--blue)">Bear Torrent</a>
+    <a href="#bear-pdf" style="background:var(--red)">Bear PDF</a>
+    <a href="#bear-harness" style="background:var(--grey)">Bear Harness</a>
+    <svg viewBox="0 0 512 512" aria-hidden="true"><clipPath id="q0"><rect x="0" y="0" width="256" height="256"/></clipPath><g clip-path="url(#q0)"><use href="#mark" fill="#fff" stroke="#6a2600" /></g><clipPath id="q1"><rect x="256" y="0" width="256" height="256"/></clipPath><g clip-path="url(#q1)"><use href="#mark" fill="#fff" stroke="#0c2f63" /></g><clipPath id="q2"><rect x="0" y="256" width="256" height="256"/></clipPath><g clip-path="url(#q2)"><use href="#mark" fill="#fff" stroke="#590b07" /></g><clipPath id="q3"><rect x="256" y="256" width="256" height="256"/></clipPath><g clip-path="url(#q3)"><use href="#mark" fill="#fff" stroke="#2c2f32" /></g><use href="#mark" fill="#fff" stroke="none"/></svg>
+  </nav>
+</header>
+
+<main>
+<section class="band orange" id="bear-player"><div class="in">
+  <div>
+    <h2>Bear Player</h2>
+    <p class="lead">A media player for Windows and Linux, written in Rust. It plays video, music, photos and playlists.</p>
+    <ul>
+      <li>Repairs damaged recordings into a separate copy and leaves the original alone</li>
+      <li>Shifts subtitle timing as you watch, and can show a second track as a translation</li>
+      <li>Opens ordinary files in a separate decoder that has no network access</li>
+    </ul>
+    <p class="go"><a class="btn" href="https://github.com/xTheBearx/bear-player/releases/latest">Download Bear Player</a><a href="https://github.com/xTheBearx/bear-player">Source</a></p>
+    <p class="note">Windows x64, Debian and Ubuntu on x64 or ARM64. GPL-3.0.</p>
+  </div>
+  <figure>
+    <div class="film" role="img" aria-label="Illustration of a video timeline with two missing stretches">
+      <svg viewBox="0 0 512 288" preserveAspectRatio="xMidYMid slice"><g transform="translate(96 -44) scale(.625)"><use href="#mark" fill="#e8730c" stroke="#6a2600" /></g></svg>
+      <div class="line"><i style="left:0;width:44%"></i><i style="left:52%;width:21%"></i><i style="left:80%;width:9%"></i><b></b></div>
+    </div>
+    <figcaption>Open a video while it is still downloading. The timeline marks the gaps, and playback skips them.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band blue" id="bear-torrent"><div class="in">
+  <div>
+    <h2>Bear Torrent</h2>
+    <p class="lead">A BitTorrent client for Windows, macOS and Linux that waits for a VPN unless you tell it otherwise.</p>
+    <ul>
+      <li>Shows the file list first, so you choose what to download before anything is saved</li>
+      <li>Lists programs and scripts first, and warns about disguised ones such as <code>photo.jpg.exe</code></li>
+      <li>Handles magnet links and .torrent files, for BitTorrent v1, v2 and hybrid torrents</li>
+    </ul>
+    <p class="go"><a class="btn" href="https://github.com/xTheBearx/bear-torrent/releases/latest">Download Bear Torrent</a><a href="https://github.com/xTheBearx/bear-torrent">Source</a></p>
+    <p class="note">Windows 10 or 11, macOS 11 or later, and Linux, on x64 or ARM64. GPL-3.0.</p>
+  </div>
+  <figure>
+    <ul class="vpn">
+      <li><strong>VPN on: downloading</strong><span class="track"><i style="width:46%"></i></span></li>
+      <li><strong>VPN drops: transfers wait</strong><span class="track wait"><i style="width:46%"></i></span></li>
+      <li><strong>VPN returns: they resume</strong><span class="track"><i style="width:78%"></i></span></li>
+    </ul>
+    <figcaption>You can also pick one connection by name, or allow any network.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band red" id="bear-pdf"><div class="in">
+  <div>
+    <h2>Bear PDF</h2>
+    <p class="lead">A PDF viewer and editor for Windows, macOS and Linux. Your files stay on your computer.</p>
+    <ul>
+      <li>Edit a line of text, add pictures, highlight, draw and redact</li>
+      <li>Reorder, rotate, insert and extract pages</li>
+      <li>Fill in and create forms, and sign with a picture or a certificate</li>
+      <li>Recognise text in scans, compare two versions and set passwords</li>
+    </ul>
+    <p class="go"><a class="btn" href="https://github.com/xTheBearx/bear-pdf">View Bear PDF on GitHub</a><a href="https://github.com/xTheBearx/bear-pdf/blob/HEAD/DEVELOPMENT.md">Build from source</a></p>
+    <p class="note">There is no packaged download yet.</p>
+  </div>
+  <figure class="page" role="img" aria-label="Illustration of a page with a highlighted line, a redacted line and a signature">
+    <svg viewBox="0 0 300 380"><g fill="#c9cccd"><rect width="180" height="20" fill="#17191b"/><rect y="50" width="300" height="9"/><rect y="72" width="284" height="9"/><rect y="94" width="296" height="9"/><rect y="116" width="190" height="9"/><rect y="190" width="292" height="9"/><rect y="212" width="70" height="9"/><rect x="212" y="212" width="88" height="9"/><rect y="234" width="240" height="9"/></g><rect x="-6" y="150" width="262" height="25" fill="#ffd84a"/><rect y="158" width="250" height="9" fill="#17191b"/><rect x="78" y="205" width="126" height="23" fill="#17191b"/><path d="M150 334c18-46 34-54 32-30s-22 42-12 34 22-30 28-26-6 24 4 20 14-22 22-20 0 20 10 16 18-14 44-12" fill="none" stroke="#b3261e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="140" y="354" width="160" height="3" fill="#17191b"/></svg>
+  </figure>
+</div></section>
+
+<section class="band grey" id="bear-harness"><div class="in">
+  <div>
+    <h2>Bear Harness</h2>
+    <p class="lead">An FPGA code editor that connects your project to an AI chat website. You approve each change before it reaches your files.</p>
+    <ul>
+      <li>Highlights VHDL, Verilog, SystemVerilog, Tcl and constraint files</li>
+      <li>Lets the assistant compile and simulate your design, and use MCP servers</li>
+      <li>Includes a Git view that works without a chat account</li>
+    </ul>
+    <p class="go"><a class="btn" href="https://github.com/xTheBearx/bear-harness#install-and-start">Install instructions</a><a href="https://github.com/xTheBearx/bear-harness">Source</a></p>
+    <p class="note">Windows, macOS and Linux. Needs uv and Git. Some chat sites forbid automated use, so <a href="https://github.com/xTheBearx/bear-harness#before-you-use-a-site">read this before you connect one</a>.</p>
+  </div>
+  <figure>
+    <div class="diff" role="img" aria-label="Illustration of a proposed VHDL edit waiting for approval">
+<pre><span>process (clk) is</span><span>begin</span><span class="del">-  if clk'event and clk = '1' then</span><span class="add">+  if rising_edge(clk) then</span><span>     q &lt;= d;</span><span>   end if;</span><span>end process;</span></pre>
+      <div class="ask"><b>Approve</b><b>Decline</b></div>
+    </div>
+    <figcaption>The assistant can read project files without asking, and what it reads goes to the chat website. Files that often hold secrets need your approval first.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band plain" id="visual256"><div class="in">
+  <div>
+    <h2>visual256</h2>
+    <p class="lead">A Python library and command-line tool that draws a 256-bit checksum as a badge you can recognise at a glance.</p>
+  </div>
+  <div>
+    <p>Change one bit of the checksum and the badge looks unrelated. These are the real SHA-256 badges of the file names below them. The design may still change before the first release.</p>
+    <p class="go"><a class="btn" href="https://github.com/xTheBearx/visual256#install">Install visual256</a><a href="https://github.com/xTheBearx/visual256">Source</a></p>
+    <p class="note">SVG, PNG and PDF output. MIT.</p>
+  </div>
+  <div class="badges">
+      <figure><img src="badges/cyberpunk.svg" width="256" height="128" alt="Cyberpunk badge"><figcaption>release-1.2.tar.gz</figcaption></figure>
+      <figure><img src="badges/daylight.svg" width="256" height="128" alt="Daylight badge"><figcaption>release-1.0.tar.gz</figcaption></figure>
+      <figure><img src="badges/paper.svg" width="256" height="128" alt="Paper badge"><figcaption>release-1.15.tar.gz</figcaption></figure>
+      <figure><img src="badges/blueprint.svg" width="256" height="128" alt="Blueprint badge"><figcaption>release-1.17.tar.gz</figcaption></figure>
+      <figure><img src="badges/candy.svg" width="256" height="128" alt="Candy badge"><figcaption>release-1.23.tar.gz</figcaption></figure>
+      <figure><img src="badges/mint.svg" width="256" height="128" alt="Mint badge"><figcaption>release-1.6.tar.gz</figcaption></figure>
+      <figure><img src="badges/ember.svg" width="256" height="128" alt="Ember badge"><figcaption>release-1.9.tar.gz</figcaption></figure>
+      <figure><img src="badges/jungle.svg" width="256" height="128" alt="Jungle badge"><figcaption>release-1.1.tar.gz</figcaption></figure>
+  </div>
+</div></section>
+</main>
+
+<footer><div><span>xTheBearx</span><a href="https://github.com/xTheBearx?tab=repositories">All repositories on GitHub</a></div></footer>
+</body>
+</html>

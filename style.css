@@ -1,0 +1,105 @@
+@font-face{font-family:Inter;src:url(fonts/inter-regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fff,#17191b);
+  --ink:light-dark(#17191b,#f3f4f4);
+  --orange:#e8730c; --orange-deep:#6a2600;
+  --blue:#2a6dc9;   --blue-deep:#0c2f63;
+  --red:#b3261e;    --red-deep:#590b07;
+  --grey:#61666b;   --grey-deep:#2c2f32;
+  --gutter:max(5vw,20px);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,ul,figure,pre{margin:0;padding:0}
+h1,h2{line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+a{color:inherit;text-underline-offset:.2em}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+img,svg{display:block;max-width:100%}
+
+/* First screen: text beside the mark, which crosses all four app colours */
+.hero{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);min-height:min(100svh,820px)}
+.intro{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:32px var(--gutter);padding-left:max(var(--gutter),calc((100vw - 1240px)/2))}
+.intro h1{font-size:clamp(38px,5vw,68px);margin-bottom:24px}
+.intro p{max-width:34em}
+.intro div p{font-size:19px}
+.site{font-weight:700;text-decoration:none}
+.quad{position:relative;display:grid;grid-template:1fr 1fr/1fr 1fr}
+.quad a{display:flex;padding:18px 20px;color:#fff;font-weight:700;text-decoration:none}
+.quad a:hover{text-decoration:underline}
+.quad a:focus-visible{outline-offset:-8px}
+.quad a:nth-child(even){justify-content:flex-end;text-align:right}
+.quad a:nth-child(n+3){align-items:flex-end}
+.quad svg{position:absolute;inset:9%;width:82%;height:82%;pointer-events:none}
+
+/* One colour band per project */
+.band{padding:clamp(56px,8vw,112px) var(--gutter);color:#fff}
+.in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(40px,7vw,104px);align-items:center}
+.band h2{font-size:clamp(36px,4.6vw,60px);margin-bottom:20px}
+.lead{font-size:20px;line-height:1.45;max-width:32em}
+.band ul{margin-top:24px;padding-left:1.1em;max-width:36em}
+.band li+li{margin-top:8px}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:32px}
+.go a{display:inline-flex;align-items:center;min-height:44px}
+.go .btn{padding:0 22px;border-radius:10px;background:#fff;color:var(--deep);font-weight:700;text-decoration:none}
+.go .btn:hover{text-decoration:underline}
+.note{margin-top:14px;font-size:15px}
+.orange{background:var(--orange);color:#260d00;--deep:var(--orange-deep)}
+.orange .btn{background:#260d00;color:#fff}
+.blue{background:var(--blue);--deep:var(--blue-deep)}
+.red{background:var(--red);--deep:var(--red-deep)}
+.grey{background:var(--grey);--deep:var(--grey-deep)}
+figcaption{margin-top:18px;font-size:15px;max-width:36em}
+
+/* Bear Player: a timeline with gaps */
+.film{aspect-ratio:16/9;background:#260d00;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.film svg{position:absolute;inset:0;width:100%;height:100%}
+.line{position:relative;height:12px;margin:0 5% 6%;border-radius:6px;background:#ffffff2e}
+.line i{position:absolute;top:0;bottom:0;background:#fff;border-radius:6px}
+.line b{position:absolute;top:-8px;width:8px;height:28px;border-radius:4px;background:var(--orange);left:37%}
+
+/* Bear Torrent: what happens to transfers when the VPN drops */
+.vpn{list-style:none;margin:0!important;padding:0!important;max-width:none!important;border-radius:14px;overflow:hidden;background:var(--blue-deep)}
+.vpn li{margin:0!important;padding:22px 24px}
+.vpn li+li{border-top:1px solid #ffffff26}
+.vpn strong{display:block;font-size:20px;margin-bottom:12px}
+.track{display:block;height:12px;border-radius:6px;background:#ffffff2e}
+.track i{display:block;height:100%;border-radius:6px;background:#fff}
+.wait i{background:repeating-linear-gradient(115deg,#fff 0 6px,#ffffff55 6px 12px)}
+
+/* Bear PDF: an edited page */
+.page{background:#fff;border-radius:4px;box-shadow:14px 14px 0 var(--red-deep);max-width:430px;margin:auto;padding:11% 10%}
+.page svg{width:100%}
+
+/* Bear Harness: a proposed edit */
+.diff{background:#fff;color:#17191b;border-radius:14px;overflow:hidden}
+.diff pre{font:15px/1.7 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;overflow-x:auto}
+.diff pre{padding:18px 0}
+.diff span{display:block;padding:0 20px;min-width:max-content}
+.diff .del{background:#ffd9d5}.diff .add{background:#cdeed3}
+.ask{display:flex;gap:10px;padding:14px 20px;border-top:1px solid #d9dbdc;font-weight:700;font-size:15px}
+.ask b{padding:8px 16px;border-radius:8px;border:2px solid var(--grey-deep)}
+.ask b:first-child{background:var(--grey-deep);color:#fff}
+
+/* visual256 */
+.plain{color:var(--ink);background:var(--bg)}
+.plain .in{align-items:end}
+.plain .btn{background:var(--ink);color:var(--bg)}
+.badges{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
+.badges img{width:100%;height:auto}
+.badges figcaption{margin-top:8px;font-size:14px;overflow-wrap:anywhere}
+
+footer{background:#17191b;color:#fff;padding:40px var(--gutter)}
+footer div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+
+@media(max-width:820px){
+  .hero,.in{grid-template-columns:minmax(0,1fr)}
+  .hero{min-height:0}
+  .intro{gap:36px;padding-block:22px 32px}
+  .quad{aspect-ratio:1}
+  .badges{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
