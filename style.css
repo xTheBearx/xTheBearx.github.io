@@ -20,20 +20,36 @@ a{color:inherit;text-underline-offset:.2em}
 a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
 img,svg{display:block;max-width:100%}
 
-/* First screen: text beside the mark, which crosses all four app colours */
-.hero{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);min-height:min(100svh,820px)}
-.intro{display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding:32px var(--gutter);padding-left:max(var(--gutter),calc((100vw - 1240px)/2))}
-.intro h1{font-size:clamp(38px,5vw,68px);margin-bottom:24px}
-.intro p{max-width:34em}
-.intro div p{font-size:19px}
-.site{font-weight:700;text-decoration:none}
-.quad{position:relative;display:grid;grid-template:1fr 1fr/1fr 1fr}
-.quad a{display:flex;padding:18px 20px;color:#fff;font-weight:700;text-decoration:none}
-.quad a:hover{text-decoration:underline}
-.quad a:focus-visible{outline-offset:-8px}
-.quad a:nth-child(even){justify-content:flex-end;text-align:right}
-.quad a:nth-child(n+3){align-items:flex-end}
-.quad svg{position:absolute;inset:9%;width:82%;height:82%;pointer-events:none}
+/* Top bar: the site's own colours, yellow on green */
+.top{background:#244900;color:#ff0;padding:14px var(--gutter)}
+.top div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 32px}
+.site{display:flex;align-items:center;gap:12px;font-weight:700;text-decoration:none}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 8px}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;text-decoration:none;font-weight:700}
+.top nav a:hover{text-decoration:underline}
+.top nav a[aria-current]{background:#ff0;color:#244900}
+
+.hero{max-width:calc(1240px + 2 * var(--gutter));margin:auto;padding:clamp(40px,6vw,80px) var(--gutter)}
+.hero h1{font-size:clamp(38px,5vw,68px);margin-bottom:18px}
+.hero p{font-size:19px;max-width:34em}
+.tiles{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.tiles a{flex:1 1 200px;display:flex;align-items:flex-end;min-height:96px;padding:16px 20px;border-radius:14px;font-weight:700;text-decoration:none}
+.tiles a{color:#fff}
+.tiles .orange{color:#260d00}
+.tiles a:hover{text-decoration:underline}
+.tiles .ink{background:var(--ink);color:var(--bg)}
+
+/* App icons: a white edge keeps each one clear of its own colour */
+.icon{flex:none;border-radius:20%;box-shadow:0 0 0 3px #fff}
+.named{display:flex;align-items:center;gap:.35em}
+.named .icon{width:1.2em;height:1.2em}
+.badge{flex:none;height:56px;width:auto}
+.named .badge{height:1.2em}
+.cards a{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;padding:24px 22px}
+.cards strong{font-size:22px}
+.cards span{font-weight:400;font-size:16px;line-height:1.5}
+.cards a:hover{text-decoration:none}
+.cards a:hover strong{text-decoration:underline}
 
 /* One colour band per project */
 .band{padding:clamp(56px,8vw,112px) var(--gutter);color:#fff}
@@ -54,25 +70,11 @@ img,svg{display:block;max-width:100%}
 .grey{background:var(--grey);--deep:var(--grey-deep)}
 figcaption{margin-top:18px;font-size:15px;max-width:36em}
 
-/* Bear Player: a timeline with gaps */
-.film{aspect-ratio:16/9;background:#260d00;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
-.film svg{position:absolute;inset:0;width:100%;height:100%}
-.line{position:relative;height:12px;margin:0 5% 6%;border-radius:6px;background:#ffffff2e}
-.line i{position:absolute;top:0;bottom:0;background:#fff;border-radius:6px}
-.line b{position:absolute;top:-8px;width:8px;height:28px;border-radius:4px;background:var(--orange);left:37%}
-
-/* Bear Torrent: what happens to transfers when the VPN drops */
-.vpn{list-style:none;margin:0!important;padding:0!important;max-width:none!important;border-radius:14px;overflow:hidden;background:var(--blue-deep)}
-.vpn li{margin:0!important;padding:22px 24px}
-.vpn li+li{border-top:1px solid #ffffff26}
-.vpn strong{display:block;font-size:20px;margin-bottom:12px}
-.track{display:block;height:12px;border-radius:6px;background:#ffffff2e}
-.track i{display:block;height:100%;border-radius:6px;background:#fff}
-.wait i{background:repeating-linear-gradient(115deg,#fff 0 6px,#ffffff55 6px 12px)}
-
-/* Bear PDF: an edited page */
-.page{background:#fff;border-radius:4px;box-shadow:14px 14px 0 var(--red-deep);max-width:430px;margin:auto;padding:11% 10%}
-.page svg{width:100%}
+/* Apps: words above, the screenshot across the full width */
+.app .in{align-items:end}
+.app ul{margin-top:0}
+.shot{grid-column:1/-1;width:100%;max-width:1040px;justify-self:center}
+.shot img{width:100%;height:auto;border-radius:10px;box-shadow:0 18px 40px #0005}
 
 /* Bear Harness: a proposed edit */
 .diff{background:#fff;color:#17191b;border-radius:14px;overflow:hidden}

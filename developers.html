@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Developer tools by xTheBearx</title>
+<meta name="description" content="Bear Harness, an FPGA code editor, and visual256, a Python library that turns checksums into pictures.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div>
+  <a class="site" href="./"><img src="favicon.svg" width="40" height="40" alt="">xTheBearx</a>
+  <nav aria-label="Pages"><a href="./">Apps</a><a href="developers.html" aria-current="page">Developer tools</a><a href="https://github.com/xTheBearx">GitHub</a></nav>
+</div></header>
+
+<div class="hero">
+  <h1>Developer tools</h1>
+  <p>An FPGA code editor, and a Python library that turns checksums into pictures.</p>
+  <nav class="tiles cards" aria-label="Developer tools">
+    <a class="grey" href="#bear-harness"><img class="icon" src="icons/bear-harness.png" width="56" height="56" alt=""><strong>Bear Harness</strong><span>Edits, commands and simulations wait for your approval, and files that often hold secrets are not sent to the AI without asking.</span></a>
+    <a class="ink" href="#visual256"><img class="badge" src="badges/cyberpunk.svg" width="112" height="56" alt=""><strong>visual256</strong><span>Helps you spot a changed file: alter one bit of its checksum and the badge looks unrelated. A quick check, not proof.</span></a>
+  </nav>
+</div>
+
+<main>
+<section class="band grey" id="bear-harness"><div class="in">
+  <div>
+    <h2 class="named"><img class="icon" src="icons/bear-harness.png" width="72" height="72" alt="">Bear Harness</h2>
+    <p class="lead">An FPGA code editor that connects your project to an AI chat website. You approve each change before it reaches your files.</p>
+    <ul>
+      <li>Highlights VHDL, Verilog, SystemVerilog, Tcl and constraint files</li>
+      <li>Lets the assistant compile and simulate your design, and use MCP servers</li>
+      <li>Includes a Git view that works without a chat account</li>
+    </ul>
+    <p class="go"><a class="btn" href="https://github.com/xTheBearx/bear-harness#install-and-start">Install instructions</a><a href="https://github.com/xTheBearx/bear-harness">Source</a></p>
+    <p class="note">Windows, macOS and Linux. Needs uv and Git. Some chat sites forbid automated use, so <a href="https://github.com/xTheBearx/bear-harness#before-you-use-a-site">read this before you connect one</a>.</p>
+  </div>
+  <figure>
+    <div class="diff" role="img" aria-label="Illustration of a proposed VHDL edit waiting for approval">
+<pre><span>process (clk) is</span><span>begin</span><span class="del">-  if clk'event and clk = '1' then</span><span class="add">+  if rising_edge(clk) then</span><span>     q &lt;= d;</span><span>   end if;</span><span>end process;</span></pre>
+      <div class="ask"><b>Approve</b><b>Decline</b></div>
+    </div>
+    <figcaption>The assistant can read project files without asking, and what it reads goes to the chat website. Files that often hold secrets need your approval first.</figcaption>
+  </figure>
+</div></section>
+
+<section class="band plain" id="visual256"><div class="in">
+  <div>
+    <h2 class="named"><img class="badge" src="badges/cyberpunk.svg" width="144" height="72" alt="">visual256</h2>
+    <p class="lead">A Python library and command-line tool that draws a 256-bit checksum as a badge you can recognise at a glance.</p>
+  </div>
+  <div>
+    <p>Change one bit of the checksum and the badge looks unrelated. These are the real SHA-256 badges of the file names below them. The design may still change before the first release.</p>
+    <p class="go"><a class="btn" href="https://github.com/xTheBearx/visual256#install">Install visual256</a><a href="https://github.com/xTheBearx/visual256">Source</a></p>
+    <p class="note">SVG, PNG and PDF output. MIT.</p>
+  </div>
+  <div class="badges">
+      <figure><img src="badges/cyberpunk.svg" width="256" height="128" alt="Cyberpunk badge"><figcaption>release-1.2.tar.gz</figcaption></figure>
+      <figure><img src="badges/daylight.svg" width="256" height="128" alt="Daylight badge"><figcaption>release-1.0.tar.gz</figcaption></figure>
+      <figure><img src="badges/paper.svg" width="256" height="128" alt="Paper badge"><figcaption>release-1.15.tar.gz</figcaption></figure>
+      <figure><img src="badges/blueprint.svg" width="256" height="128" alt="Blueprint badge"><figcaption>release-1.17.tar.gz</figcaption></figure>
+      <figure><img src="badges/candy.svg" width="256" height="128" alt="Candy badge"><figcaption>release-1.23.tar.gz</figcaption></figure>
+      <figure><img src="badges/mint.svg" width="256" height="128" alt="Mint badge"><figcaption>release-1.6.tar.gz</figcaption></figure>
+      <figure><img src="badges/ember.svg" width="256" height="128" alt="Ember badge"><figcaption>release-1.9.tar.gz</figcaption></figure>
+      <figure><img src="badges/jungle.svg" width="256" height="128" alt="Jungle badge"><figcaption>release-1.1.tar.gz</figcaption></figure>
+  </div>
+</div></section>
+</main>
+
+<footer><div><span>xTheBearx</span><a href="https://github.com/xTheBearx?tab=repositories">All repositories on GitHub</a></div></footer>
+</body>
+</html>
