@@ -1,3 +1,5 @@
+/* When this file changes, raise the ?v= number on its link in index.html and developers.html,
+   so a browser never pairs a new page with an old cached copy of this file. */
 @font-face{font-family:Inter;src:url(fonts/inter-regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url(fonts/inter-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk-bold.woff2) format("woff2");font-weight:700;font-display:swap}
