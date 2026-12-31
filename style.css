@@ -43,6 +43,8 @@ img,svg{display:block;max-width:100%}
 .icon{flex:none;border-radius:20%;box-shadow:0 0 0 3px #fff}
 .named{display:flex;align-items:center;gap:.35em}
 .named .icon{width:1.2em;height:1.2em}
+.badge{flex:none;height:56px;width:auto}
+.named .badge{height:1.2em}
 .cards a{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;padding:24px 22px}
 .cards strong{font-size:22px}
 .cards span{font-weight:400;font-size:16px;line-height:1.5}

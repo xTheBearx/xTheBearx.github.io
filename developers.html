@@ -17,13 +17,16 @@
 <div class="hero">
   <h1>Developer tools</h1>
   <p>An FPGA code editor, and a Python library that turns checksums into pictures.</p>
-  <nav class="tiles" aria-label="Developer tools"><a class="grey" href="#bear-harness">Bear Harness</a><a class="ink" href="#visual256">visual256</a></nav>
+  <nav class="tiles cards" aria-label="Developer tools">
+    <a class="grey" href="#bear-harness"><img class="icon" src="icons/bear-harness.png" width="56" height="56" alt=""><strong>Bear Harness</strong><span>Edits, commands and simulations wait for your approval, and files that often hold secrets are not sent to the AI without asking.</span></a>
+    <a class="ink" href="#visual256"><img class="badge" src="badges/cyberpunk.svg" width="112" height="56" alt=""><strong>visual256</strong><span>Helps you spot a changed file: alter one bit of its checksum and the badge looks unrelated. A quick check, not proof.</span></a>
+  </nav>
 </div>
 
 <main>
 <section class="band grey" id="bear-harness"><div class="in">
   <div>
-    <h2>Bear Harness</h2>
+    <h2 class="named"><img class="icon" src="icons/bear-harness.png" width="72" height="72" alt="">Bear Harness</h2>
     <p class="lead">An FPGA code editor that connects your project to an AI chat website. You approve each change before it reaches your files.</p>
     <ul>
       <li>Highlights VHDL, Verilog, SystemVerilog, Tcl and constraint files</li>
@@ -44,7 +47,7 @@
 
 <section class="band plain" id="visual256"><div class="in">
   <div>
-    <h2>visual256</h2>
+    <h2 class="named"><img class="badge" src="badges/cyberpunk.svg" width="144" height="72" alt="">visual256</h2>
     <p class="lead">A Python library and command-line tool that draws a 256-bit checksum as a badge you can recognise at a glance.</p>
   </div>
   <div>
