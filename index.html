@@ -17,13 +17,17 @@
 <div class="hero">
   <h1>Desktop apps by xTheBearx</h1>
   <p>A media player, a torrent client and a PDF editor. All free, with the source on GitHub.</p>
-  <nav class="tiles" aria-label="Apps"><a class="orange" href="#bear-player">Bear Player</a><a class="blue" href="#bear-torrent">Bear Torrent</a><a class="red" href="#bear-pdf">Bear PDF</a></nav>
+  <nav class="tiles cards" aria-label="Apps">
+    <a class="orange" href="#bear-player"><img class="icon" src="icons/bear-player.png" width="56" height="56" alt=""><strong>Bear Player</strong><span>Opens ordinary files in a separate decoder with no network access and no way to browse your folders.</span></a>
+    <a class="blue" href="#bear-torrent"><img class="icon" src="icons/bear-torrent.png" width="56" height="56" alt=""><strong>Bear Torrent</strong><span>Waits for your VPN before connecting, and warns about programs disguised as other files.</span></a>
+    <a class="red" href="#bear-pdf"><img class="icon" src="icons/bear-pdf.png" width="56" height="56" alt=""><strong>Bear PDF</strong><span>Keeps your files on your computer. Redaction removes what is under the black instead of covering it.</span></a>
+  </nav>
 </div>
 
 <main>
 <section class="band orange app" id="bear-player"><div class="in">
   <div>
-    <h2>Bear Player</h2>
+    <h2 class="named"><img class="icon" src="icons/bear-player.png" width="72" height="72" alt="">Bear Player</h2>
     <p class="lead">A media player for Windows and Linux, written in Rust. It plays video, music, photos and playlists.</p>
     <p class="go"><a class="btn" href="https://github.com/xTheBearx/bear-player/releases/latest">Download Bear Player</a><a href="https://github.com/xTheBearx/bear-player">Source</a></p>
     <p class="note">Windows x64, Debian and Ubuntu on x64 or ARM64. GPL-3.0.</p>
@@ -41,7 +45,7 @@
 
 <section class="band blue app" id="bear-torrent"><div class="in">
   <div>
-    <h2>Bear Torrent</h2>
+    <h2 class="named"><img class="icon" src="icons/bear-torrent.png" width="72" height="72" alt="">Bear Torrent</h2>
     <p class="lead">A BitTorrent client for Windows, macOS and Linux that waits for a VPN unless you tell it otherwise.</p>
     <p class="go"><a class="btn" href="https://github.com/xTheBearx/bear-torrent/releases/latest">Download Bear Torrent</a><a href="https://github.com/xTheBearx/bear-torrent">Source</a></p>
     <p class="note">Windows 10 or 11, macOS 11 or later, and Linux, on x64 or ARM64. GPL-3.0.</p>
@@ -59,7 +63,7 @@
 
 <section class="band red app" id="bear-pdf"><div class="in">
   <div>
-    <h2>Bear PDF</h2>
+    <h2 class="named"><img class="icon" src="icons/bear-pdf.png" width="72" height="72" alt="">Bear PDF</h2>
     <p class="lead">A PDF viewer and editor for Windows, macOS and Linux. Your files stay on your computer.</p>
     <p class="go"><a class="btn" href="https://github.com/xTheBearx/bear-pdf/releases/latest">Download Bear PDF</a><a href="https://github.com/xTheBearx/bear-pdf">Source</a></p>
     <p class="note">Windows 10 or 11, macOS 11 or later, and Linux, on x64 or ARM64.</p>

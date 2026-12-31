@@ -39,6 +39,16 @@ img,svg{display:block;max-width:100%}
 .tiles a:hover{text-decoration:underline}
 .tiles .ink{background:var(--ink);color:var(--bg)}
 
+/* App icons: a white edge keeps each one clear of its own colour */
+.icon{flex:none;border-radius:20%;box-shadow:0 0 0 3px #fff}
+.named{display:flex;align-items:center;gap:.35em}
+.named .icon{width:1.2em;height:1.2em}
+.cards a{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;padding:24px 22px}
+.cards strong{font-size:22px}
+.cards span{font-weight:400;font-size:16px;line-height:1.5}
+.cards a:hover{text-decoration:none}
+.cards a:hover strong{text-decoration:underline}
+
 /* One colour band per project */
 .band{padding:clamp(56px,8vw,112px) var(--gutter);color:#fff}
 .in{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(40px,7vw,104px);align-items:center}
