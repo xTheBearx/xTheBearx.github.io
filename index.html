@@ -5,82 +5,91 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>xTheBearx apps</title>
 <meta name="description" content="Bear Player, Bear Torrent and Bear PDF: free desktop apps by xTheBearx.">
+<meta name="theme-color" content="#0c0e0d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><div>
-  <a class="site" href="./"><img src="favicon.svg" width="40" height="40" alt="">xTheBearx</a>
-  <nav aria-label="Pages"><a href="./" aria-current="page">Apps</a><a href="developers.html">Developer tools</a><a href="https://github.com/xTheBearx">GitHub</a></nav>
+<header class="top"><div class="wrap">
+  <a class="site" href="./"><img src="favicon.svg" width="36" height="36" alt="">xTheBearx</a>
+  <nav aria-label="Pages"><a href="./" aria-current="page">Apps</a><a href="developers.html">Developer tools</a><a class="pill" href="https://github.com/xTheBearx">GitHub</a></nav>
 </div></header>
 
-<div class="hero">
+<div class="hero wrap">
+  <p class="eyebrow">Free, with the source on GitHub</p>
   <h1>Desktop apps by xTheBearx</h1>
-  <p>A media player, a torrent client and a PDF editor. All free, with the source on GitHub.</p>
-  <nav class="tiles cards" aria-label="Apps">
-    <a class="orange" href="#bear-player"><img class="icon" src="icons/bear-player.png" width="56" height="56" alt=""><strong>Bear Player</strong><span>Opens ordinary files in a separate decoder with no network access and no way to browse your folders.</span></a>
-    <a class="blue" href="#bear-torrent"><img class="icon" src="icons/bear-torrent.png" width="56" height="56" alt=""><strong>Bear Torrent</strong><span>Waits for your VPN before connecting, and warns about programs disguised as other files.</span></a>
-    <a class="red" href="#bear-pdf"><img class="icon" src="icons/bear-pdf.png" width="56" height="56" alt=""><strong>Bear PDF</strong><span>Keeps your files on your computer. Redaction removes what is under the black instead of covering it.</span></a>
+  <p class="sub">A media player, a torrent client and a PDF editor.</p>
+  <nav class="chips" aria-label="Apps">
+    <a href="#bear-player"><img src="icons/bear-player.png" width="32" height="32" alt="">Bear Player</a>
+    <a href="#bear-torrent"><img src="icons/bear-torrent.png" width="32" height="32" alt="">Bear Torrent</a>
+    <a href="#bear-pdf"><img src="icons/bear-pdf.png" width="32" height="32" alt="">Bear PDF</a>
   </nav>
+  <div class="collage" aria-hidden="true">
+    <img src="shots/bear-pdf.png" width="1280" height="800" alt="">
+    <img src="shots/bear-torrent.png" width="960" height="568" alt="">
+    <img src="shots/bear-player.png" width="1280" height="800" alt="">
+  </div>
 </div>
 
 <main>
-<section class="band orange app" id="bear-player"><div class="in">
-  <div>
-    <h2 class="named"><img class="icon" src="icons/bear-player.png" width="72" height="72" alt="">Bear Player</h2>
+<section class="app orange" id="bear-player"><div class="wrap">
+  <div class="words">
+    <h2><img src="icons/bear-player.png" width="56" height="56" alt="">Bear Player</h2>
     <p class="lead">A media player for Windows and Linux, written in Rust. It plays video, music, photos and playlists.</p>
+    <p class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Opens ordinary files in a separate decoder with no network access and no way to browse your folders.</span></p>
+    <ul>
+      <li>Repairs damaged recordings into a separate copy and leaves the original alone</li>
+      <li>Shifts subtitle timing as you watch, and can show a second track as a translation</li>
+    </ul>
     <p class="go"><a class="btn" href="https://github.com/xTheBearx/bear-player/releases/latest">Download Bear Player</a><a href="https://github.com/xTheBearx/bear-player">Source</a></p>
     <p class="note">Windows x64, Debian and Ubuntu on x64 or ARM64. GPL-3.0.</p>
   </div>
-  <ul>
-      <li>Repairs damaged recordings into a separate copy and leaves the original alone</li>
-      <li>Shifts subtitle timing as you watch, and can show a second track as a translation</li>
-      <li>Opens ordinary files in a separate decoder that has no network access</li>
-  </ul>
   <figure class="shot">
     <a href="shots/bear-player.png"><img src="shots/bear-player.png" width="1280" height="800" alt="Bear Player showing a video of hills at sunset with a caption, beside a queue of three videos"></a>
     <figcaption>A video with captions, and the queue beside it.</figcaption>
   </figure>
 </div></section>
 
-<section class="band blue app" id="bear-torrent"><div class="in">
-  <div>
-    <h2 class="named"><img class="icon" src="icons/bear-torrent.png" width="72" height="72" alt="">Bear Torrent</h2>
+<section class="app blue flip" id="bear-torrent"><div class="wrap">
+  <div class="words">
+    <h2><img src="icons/bear-torrent.png" width="56" height="56" alt="">Bear Torrent</h2>
     <p class="lead">A BitTorrent client for Windows, macOS and Linux that waits for a VPN unless you tell it otherwise.</p>
-    <p class="go"><a class="btn" href="https://github.com/xTheBearx/bear-torrent/releases/latest">Download Bear Torrent</a><a href="https://github.com/xTheBearx/bear-torrent">Source</a></p>
-    <p class="note">Windows 10 or 11, macOS 11 or later, and Linux, on x64 or ARM64. GPL-3.0.</p>
-  </div>
-  <ul>
+    <p class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Waits for your VPN before connecting, and warns about programs disguised as other files.</span></p>
+    <ul>
       <li>Shows the file list first, so you choose what to download before anything is saved</li>
       <li>Lists programs and scripts first, and warns about disguised ones such as <code>photo.jpg.exe</code></li>
       <li>Handles magnet links and .torrent files, for BitTorrent v1, v2 and hybrid torrents</li>
-  </ul>
+    </ul>
+    <p class="go"><a class="btn" href="https://github.com/xTheBearx/bear-torrent/releases/latest">Download Bear Torrent</a><a href="https://github.com/xTheBearx/bear-torrent">Source</a></p>
+    <p class="note">Windows 10 or 11, macOS 11 or later, and Linux, on x64 or ARM64. GPL-3.0.</p>
+  </div>
   <figure class="shot">
-    <a href="shots/bear-torrent.png"><img src="shots/bear-torrent.png" width="960" height="568" alt="Bear Torrent listing three downloads in progress and one complete, with sizes and speeds" loading="lazy"></a>
+    <a href="shots/bear-torrent.png"><img src="shots/bear-torrent.png" width="960" height="568" alt="Bear Torrent listing three downloads in progress and one complete, with sizes and speeds"></a>
     <figcaption>Downloads wait while your VPN is off and resume when it returns. You can also pick one connection by name, or allow any network.</figcaption>
   </figure>
 </div></section>
 
-<section class="band red app" id="bear-pdf"><div class="in">
-  <div>
-    <h2 class="named"><img class="icon" src="icons/bear-pdf.png" width="72" height="72" alt="">Bear PDF</h2>
+<section class="app red" id="bear-pdf"><div class="wrap">
+  <div class="words">
+    <h2><img src="icons/bear-pdf.png" width="56" height="56" alt="">Bear PDF</h2>
     <p class="lead">A PDF viewer and editor for Windows, macOS and Linux. Your files stay on your computer.</p>
-    <p class="go"><a class="btn" href="https://github.com/xTheBearx/bear-pdf/releases/latest">Download Bear PDF</a><a href="https://github.com/xTheBearx/bear-pdf">Source</a></p>
-    <p class="note">Windows 10 or 11, macOS 11 or later, and Linux, on x64 or ARM64.</p>
-  </div>
-  <ul>
+    <p class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Redaction removes what is under the black instead of covering it.</span></p>
+    <ul>
       <li>Edit a line of text, add pictures, highlight, draw and redact</li>
       <li>Reorder, rotate, insert and extract pages</li>
       <li>Fill in and create forms, and sign with a picture or a certificate</li>
       <li>Recognise text in scans, compare two versions and set passwords</li>
-  </ul>
+    </ul>
+    <p class="go"><a class="btn" href="https://github.com/xTheBearx/bear-pdf/releases/latest">Download Bear PDF</a><a href="https://github.com/xTheBearx/bear-pdf">Source</a></p>
+    <p class="note">Windows 10 or 11, macOS 11 or later, and Linux, on x64 or ARM64.</p>
+  </div>
   <figure class="shot">
-    <a href="shots/bear-pdf.png"><img src="shots/bear-pdf.png" width="1280" height="800" alt="Bear PDF showing a bracket drawing marked up with a revision cloud, a callout and a signed stamp, with the list of markups" loading="lazy"></a>
+    <a href="shots/bear-pdf.png"><img src="shots/bear-pdf.png" width="1280" height="800" alt="Bear PDF showing a bracket drawing marked up with a revision cloud, a callout and a signed stamp, with the list of markups"></a>
     <figcaption>An example drawing marked up with a revision cloud, a callout and a stamp, all listed on the left.</figcaption>
   </figure>
 </div></section>
 </main>
 
-<footer><div><span>xTheBearx</span><a href="https://github.com/xTheBearx?tab=repositories">All repositories on GitHub</a></div></footer>
+<footer><div class="wrap"><span>xTheBearx</span><a href="https://github.com/xTheBearx?tab=repositories">All repositories on GitHub</a></div></footer>
 </body>
 </html>

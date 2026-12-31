@@ -5,29 +5,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Developer tools by xTheBearx</title>
 <meta name="description" content="Bear Harness, an FPGA code editor, and visual256, a Python library that turns checksums into pictures.">
+<meta name="theme-color" content="#0c0e0d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top"><div>
-  <a class="site" href="./"><img src="favicon.svg" width="40" height="40" alt="">xTheBearx</a>
-  <nav aria-label="Pages"><a href="./">Apps</a><a href="developers.html" aria-current="page">Developer tools</a><a href="https://github.com/xTheBearx">GitHub</a></nav>
+<header class="top"><div class="wrap">
+  <a class="site" href="./"><img src="favicon.svg" width="36" height="36" alt="">xTheBearx</a>
+  <nav aria-label="Pages"><a href="./">Apps</a><a href="developers.html" aria-current="page">Developer tools</a><a class="pill" href="https://github.com/xTheBearx">GitHub</a></nav>
 </div></header>
 
-<div class="hero">
+<div class="hero wrap">
+  <p class="eyebrow">With the source on GitHub</p>
   <h1>Developer tools</h1>
-  <p>An FPGA code editor, and a Python library that turns checksums into pictures.</p>
-  <nav class="tiles cards" aria-label="Developer tools">
-    <a class="grey" href="#bear-harness"><img class="icon" src="icons/bear-harness.png" width="56" height="56" alt=""><strong>Bear Harness</strong><span>Edits, commands and simulations wait for your approval, and files that often hold secrets are not sent to the AI without asking.</span></a>
-    <a class="ink" href="#visual256"><img class="badge" src="badges/cyberpunk.svg" width="112" height="56" alt=""><strong>visual256</strong><span>Helps you spot a changed file: alter one bit of its checksum and the badge looks unrelated. A quick check, not proof.</span></a>
+  <p class="sub">An FPGA code editor, and a Python library that turns checksums into pictures.</p>
+  <nav class="chips" aria-label="Developer tools">
+    <a href="#bear-harness"><img src="icons/bear-harness.png" width="32" height="32" alt="">Bear Harness</a>
+    <a href="#visual256"><img class="badge" src="badges/cyberpunk.svg" width="64" height="32" alt="">visual256</a>
   </nav>
 </div>
 
 <main>
-<section class="band grey" id="bear-harness"><div class="in">
-  <div>
-    <h2 class="named"><img class="icon" src="icons/bear-harness.png" width="72" height="72" alt="">Bear Harness</h2>
+<section class="app grey" id="bear-harness"><div class="wrap">
+  <div class="words">
+    <h2><img src="icons/bear-harness.png" width="56" height="56" alt="">Bear Harness</h2>
     <p class="lead">An FPGA code editor that connects your project to an AI chat website. You approve each change before it reaches your files.</p>
+    <p class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Edits, commands and simulations wait for your approval, and files that often hold secrets are not sent to the AI without asking.</span></p>
     <ul>
       <li>Highlights VHDL, Verilog, SystemVerilog, Tcl and constraint files</li>
       <li>Lets the assistant compile and simulate your design, and use MCP servers</li>
@@ -36,7 +39,7 @@
     <p class="go"><a class="btn" href="https://github.com/xTheBearx/bear-harness#install-and-start">Install instructions</a><a href="https://github.com/xTheBearx/bear-harness">Source</a></p>
     <p class="note">Windows, macOS and Linux. Needs uv and Git. Some chat sites forbid automated use, so <a href="https://github.com/xTheBearx/bear-harness#before-you-use-a-site">read this before you connect one</a>.</p>
   </div>
-  <figure>
+  <figure class="shot">
     <div class="diff" role="img" aria-label="Illustration of a proposed VHDL edit waiting for approval">
 <pre><span>process (clk) is</span><span>begin</span><span class="del">-  if clk'event and clk = '1' then</span><span class="add">+  if rising_edge(clk) then</span><span>     q &lt;= d;</span><span>   end if;</span><span>end process;</span></pre>
       <div class="ask"><b>Approve</b><b>Decline</b></div>
@@ -45,29 +48,30 @@
   </figure>
 </div></section>
 
-<section class="band plain" id="visual256"><div class="in">
-  <div>
-    <h2 class="named"><img class="badge" src="badges/cyberpunk.svg" width="144" height="72" alt="">visual256</h2>
+<section class="app lime" id="visual256"><div class="wrap">
+  <div class="words">
+    <h2><img class="badge" src="badges/cyberpunk.svg" width="112" height="56" alt="">visual256</h2>
     <p class="lead">A Python library and command-line tool that draws a 256-bit checksum as a badge you can recognise at a glance.</p>
+    <p class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Helps you spot a changed file: alter one bit of its checksum and the badge looks unrelated. A quick check, not proof.</span></p>
   </div>
-  <div>
-    <p>Change one bit of the checksum and the badge looks unrelated. These are the real SHA-256 badges of the file names below them. The design may still change before the first release.</p>
+  <div class="words">
+    <p>These are the real SHA-256 badges of the file names below them. The design may still change before the first release.</p>
     <p class="go"><a class="btn" href="https://github.com/xTheBearx/visual256#install">Install visual256</a><a href="https://github.com/xTheBearx/visual256">Source</a></p>
     <p class="note">SVG, PNG and PDF output. MIT.</p>
   </div>
   <div class="badges">
-      <figure><img src="badges/cyberpunk.svg" width="256" height="128" alt="Cyberpunk badge"><figcaption>release-1.2.tar.gz</figcaption></figure>
-      <figure><img src="badges/daylight.svg" width="256" height="128" alt="Daylight badge"><figcaption>release-1.0.tar.gz</figcaption></figure>
-      <figure><img src="badges/paper.svg" width="256" height="128" alt="Paper badge"><figcaption>release-1.15.tar.gz</figcaption></figure>
-      <figure><img src="badges/blueprint.svg" width="256" height="128" alt="Blueprint badge"><figcaption>release-1.17.tar.gz</figcaption></figure>
-      <figure><img src="badges/candy.svg" width="256" height="128" alt="Candy badge"><figcaption>release-1.23.tar.gz</figcaption></figure>
-      <figure><img src="badges/mint.svg" width="256" height="128" alt="Mint badge"><figcaption>release-1.6.tar.gz</figcaption></figure>
-      <figure><img src="badges/ember.svg" width="256" height="128" alt="Ember badge"><figcaption>release-1.9.tar.gz</figcaption></figure>
-      <figure><img src="badges/jungle.svg" width="256" height="128" alt="Jungle badge"><figcaption>release-1.1.tar.gz</figcaption></figure>
+    <figure><img src="badges/cyberpunk.svg" width="256" height="128" alt="Cyberpunk badge" loading="lazy"><figcaption>release-1.2.tar.gz</figcaption></figure>
+    <figure><img src="badges/daylight.svg" width="256" height="128" alt="Daylight badge" loading="lazy"><figcaption>release-1.0.tar.gz</figcaption></figure>
+    <figure><img src="badges/paper.svg" width="256" height="128" alt="Paper badge" loading="lazy"><figcaption>release-1.15.tar.gz</figcaption></figure>
+    <figure><img src="badges/blueprint.svg" width="256" height="128" alt="Blueprint badge" loading="lazy"><figcaption>release-1.17.tar.gz</figcaption></figure>
+    <figure><img src="badges/candy.svg" width="256" height="128" alt="Candy badge" loading="lazy"><figcaption>release-1.23.tar.gz</figcaption></figure>
+    <figure><img src="badges/mint.svg" width="256" height="128" alt="Mint badge" loading="lazy"><figcaption>release-1.6.tar.gz</figcaption></figure>
+    <figure><img src="badges/ember.svg" width="256" height="128" alt="Ember badge" loading="lazy"><figcaption>release-1.9.tar.gz</figcaption></figure>
+    <figure><img src="badges/jungle.svg" width="256" height="128" alt="Jungle badge" loading="lazy"><figcaption>release-1.1.tar.gz</figcaption></figure>
   </div>
 </div></section>
 </main>
 
-<footer><div><span>xTheBearx</span><a href="https://github.com/xTheBearx?tab=repositories">All repositories on GitHub</a></div></footer>
+<footer><div class="wrap"><span>xTheBearx</span><a href="https://github.com/xTheBearx?tab=repositories">All repositories on GitHub</a></div></footer>
 </body>
 </html>
