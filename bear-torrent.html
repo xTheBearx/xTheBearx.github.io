@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0e0d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body class="blue">
 <header class="top"><div class="wrap">
@@ -58,6 +58,20 @@
 <li><b class="tag change">Tested on every change</b><p>Error categories carry no paths or links.</p><p class=files><a href="https://github.com/xTheBearx/bear-torrent/blob/12a73488ef01657c5958470b6330117c6fe12510/src/diagnostics.rs#L114"><code>categories_exclude_paths_links_and_raw_errors</code></a></p></li>
 </ul><p class="limit"><strong>Limits:</strong> The log test does not cover every message. The weekly check does not block a release.</p></article>
   </div>
+</div></section>
+<section class="detail" id="performance"><div class="wrap">
+<h2>Performance</h2>
+<p class="how">Downloading the same 2 GiB torrent from one seeder on the same machine, compared with two other open source clients.</p>
+<table class="perf">
+<thead><tr><td></td><th scope="col">Bear Torrent 0.6.2</th><th scope="col">qBittorrent 4.6.3</th><th scope="col">Transmission 4.0.5</th></tr></thead>
+<tbody>
+<tr><th scope="row">Download time</th><td>7.9 s</td><td class="best">2.7 s</td><td>34.1 s</td></tr>
+<tr><th scope="row">Download speed</th><td>260 MiB/s</td><td class="best">748 MiB/s</td><td>60 MiB/s</td></tr>
+<tr><th scope="row">Processor time for the download</th><td>9.2 s</td><td class="best">5.2 s</td><td>6.7 s</td></tr>
+<tr><th scope="row">Peak memory of its own</th><td class="best">51 MiB</td><td>76 MiB</td><td>169 MiB</td></tr>
+</tbody>
+</table>
+<p class="note">Green marks the best result in each row. No internet is involved, so this shows how fast each client can take data in, not what you will get from a real swarm, where your connection is usually the limit. Each client kept its default transfer settings, except that Bear Torrent was set to use any network. Memory leaves out file data the system holds for the download. qBittorrent and Transmission are the versions Ubuntu 24.04 ships, not their newest releases. Median of five runs after a warm-up, each with fresh settings, measured on 2 January 2027: a virtual machine with 4 cores of an Intel Xeon at 2.1 GHz, 15 GB of memory, Ubuntu 24.04, and no graphics card, so all drawing is done by the processor. Numbers on your computer will differ, and Windows and macOS were not tested.</p>
 </div></section>
 <section class="detail" id="features"><div class="wrap">
   <h2>Features</h2>

@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0e0d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body class="orange">
 <header class="top"><div class="wrap">
@@ -55,6 +55,19 @@
 <li><b class="tag hand">Tested by hand</b><p>A real ClamAV scan.</p><p class=files><a href="https://github.com/xTheBearx/bear-player/blob/407689a76aeeba7a2d8c085cfdb7ed7969240429/src/antivirus.rs#L229"><code>clamscan_checks_the_supplied_file</code></a></p></li>
 </ul><p class="limit"><strong>Limits:</strong> No automated test uses a real virus scanner. Subtitles, playlists and repairs are not scanned.</p></article>
   </div>
+</div></section>
+<section class="detail" id="performance"><div class="wrap">
+<h2>Performance</h2>
+<p class="how">Playing the same 1080p video full screen, compared with two other open source players.</p>
+<table class="perf">
+<thead><tr><td></td><th scope="col">Bear Player 0.6.8</th><th scope="col">mpv 0.37.0</th><th scope="col">VLC 3.0.20</th></tr></thead>
+<tbody>
+<tr><th scope="row">Time to first frame</th><td class="best">0.41 s</td><td>0.55 s</td><td>0.46 s</td></tr>
+<tr><th scope="row">Processor use while playing (100% is one core)</th><td>168%</td><td>99%</td><td class="best">94%</td></tr>
+<tr><th scope="row">Peak memory</th><td class="best">198 MiB</td><td>240 MiB</td><td>310 MiB</td></tr>
+</tbody>
+</table>
+<p class="note">Green marks the best result in each row. The test video is H.264 with AAC sound, 30 frames a second; sound went to a silent output. Processor use and memory cover 30 seconds of playback and every process each player starts. mpv and VLC are the versions Ubuntu 24.04 ships, not their newest releases. Median of five runs after a warm-up, each with fresh settings, measured on 2 January 2027: a virtual machine with 4 cores of an Intel Xeon at 2.1 GHz, 15 GB of memory, Ubuntu 24.04, and no graphics card, so all drawing is done by the processor. Numbers on your computer will differ, and Windows and macOS were not tested.</p>
 </div></section>
 <section class="detail" id="features"><div class="wrap">
   <h2>Features</h2>

@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0e0d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body class="red">
 <header class="top"><div class="wrap">
@@ -57,6 +57,19 @@
 <li><b class="tag hand">Tested by hand</b><p>The app rejects altered files and other publishers.</p><p class=files><a href="https://github.com/xTheBearx/bear-pdf/blob/721709286df62c3a3af14ce8f3c968293538b530/crates/bear-pdf/src/update/publisher.rs#L68"><code>signature_covers_every_byte_and_requires_the_publisher</code></a> <a href="https://github.com/xTheBearx/bear-pdf/blob/721709286df62c3a3af14ce8f3c968293538b530/crates/bear-pdf/src/update/fetch.rs#L192"><code>a_file_that_is_not_the_released_one_is_refused</code></a></p></li>
 </ul><p class="limit"><strong>Limits:</strong> No test has the app accept a real signed release from start to finish. The Windows certificate is self-signed and the Mac app is not notarised.</p></article>
   </div>
+</div></section>
+<section class="detail" id="performance"><div class="wrap">
+<h2>Performance</h2>
+<p class="how">Opening the same 500-page document, compared with two other open source viewers.</p>
+<table class="perf">
+<thead><tr><td></td><th scope="col">Bear PDF 0.1.7</th><th scope="col">Okular 23.08.5</th><th scope="col">Evince 46.3.1</th></tr></thead>
+<tbody>
+<tr><th scope="row">Time to show the first page</th><td>1.73 s</td><td>0.35 s</td><td class="best">0.24 s</td></tr>
+<tr><th scope="row">Processor time to open</th><td>1.99 s</td><td>0.42 s</td><td class="best">0.23 s</td></tr>
+<tr><th scope="row">Memory with the document open</th><td>124 MiB</td><td>123 MiB</td><td class="best">58 MiB</td></tr>
+</tbody>
+</table>
+<p class="note">Green marks the best result in each row. The document is 500 pages of text with one colored block on the first page. Okular and Evince are the versions Ubuntu 24.04 ships, not their newest releases. Median of five runs after a warm-up, each with fresh settings, measured on 2 January 2027: a virtual machine with 4 cores of an Intel Xeon at 2.1 GHz, 15 GB of memory, Ubuntu 24.04, and no graphics card, so all drawing is done by the processor. Numbers on your computer will differ, and Windows and macOS were not tested.</p>
 </div></section>
 <section class="detail" id="features"><div class="wrap">
   <h2>Features</h2>
