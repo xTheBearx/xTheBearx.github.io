@@ -69,6 +69,9 @@ code{font:.9em ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;color:var(
 .go a{display:inline-flex;align-items:center;min-height:44px}
 .go .btn{min-height:48px;padding:0 22px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
 .go .btn:hover{background:#fff;color:var(--bg)}
+.go .glow{gap:10px;min-height:48px;padding:0 16px;border:1px solid var(--accent);border-radius:10px;background:color-mix(in srgb,var(--accent) 14%,var(--bg));box-shadow:0 0 24px color-mix(in srgb,var(--accent) 55%,transparent);color:#fff;font-weight:700;text-decoration:none}
+.go .glow:hover{background:color-mix(in srgb,var(--accent) 24%,var(--bg));box-shadow:0 0 32px color-mix(in srgb,var(--accent) 75%,transparent)}
+.glow svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .note{font-size:14px;color:var(--dim)}
 .shot{flex:1.4 1 480px}
 .shot img{width:100%;height:auto;border:1px solid var(--edge);border-radius:10px;box-shadow:0 30px 80px var(--glow)}
