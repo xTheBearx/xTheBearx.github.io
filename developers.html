@@ -7,7 +7,7 @@
 <meta name="description" content="Bear Harness, an FPGA code editor, and visual256, a Python library that turns checksums into pictures.">
 <meta name="theme-color" content="#0c0e0d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -40,11 +40,8 @@
     <p class="note">Windows, macOS and Linux. Needs uv and Git. Some chat sites forbid automated use, so <a href="https://github.com/xTheBearx/bear-harness#before-you-use-a-site">read this before you connect one</a>.</p>
   </div>
   <figure class="shot">
-    <div class="diff" role="img" aria-label="Illustration of a proposed VHDL edit waiting for approval">
-<pre><span>process (clk) is</span><span>begin</span><span class="del">-  if clk'event and clk = '1' then</span><span class="add">+  if rising_edge(clk) then</span><span>     q &lt;= d;</span><span>   end if;</span><span>end process;</span></pre>
-      <div class="ask"><b>Approve</b><b>Decline</b></div>
-    </div>
-    <figcaption>The assistant can read project files without asking, and what it reads goes to the chat website. Files that often hold secrets need your approval first.</figcaption>
+    <a href="shots/bear-harness.png"><img src="shots/bear-harness.png" width="1280" height="800" alt="Bear Harness editing a VHDL serial transmitter, with the project files listed on the left"></a>
+    <figcaption>A VHDL file open beside the project tree, with the assistant panel hidden. The assistant can read project files without asking, and what it reads goes to the chat website. Files that often hold secrets need your approval first.</figcaption>
   </figure>
 </div></section>
 

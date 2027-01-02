@@ -82,16 +82,6 @@ figcaption{margin-top:14px;font-size:14px;color:var(--dim)}
 .grey{--accent:#b4b9b1;--glow:#0009}
 .lime{--accent:var(--lime)}
 
-/* Bear Harness: a proposed edit */
-.diff{border:1px solid var(--edge);border-radius:10px;background:var(--panel);overflow:hidden;box-shadow:0 30px 80px var(--glow)}
-.diff pre{padding:18px 0;font:15px/1.7 ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;overflow-x:auto}
-.diff span{display:block;padding:0 20px;min-width:max-content}
-.diff .del{background:#f0766c2e;color:#ffd4cf}
-.diff .add{background:#5fbf7a2e;color:#d3f5dc}
-.ask{display:flex;gap:10px;padding:14px 20px;border-top:1px solid var(--edge);font-weight:700;font-size:15px}
-.ask b{padding:8px 16px;border-radius:8px;border:1px solid #4a514b}
-.ask b:first-child{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-
 /* visual256: the badges run across the full width */
 .badges{flex:1 1 100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
 .badges img{width:100%;height:auto}
