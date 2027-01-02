@@ -122,6 +122,8 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 .perf thead th:nth-child(2){color:var(--accent)}
 .perf tbody th{font-weight:400;color:var(--soft)}
 .perf .best{color:#8fd8a4;font-weight:700}
+.why{display:flex;flex-direction:column;gap:12px;max-width:880px;padding-left:16px;border-left:3px solid var(--accent);font-size:16px;color:var(--soft)}
+.why strong{color:var(--ink)}
 .detail .note{max-width:880px}
 @media(max-width:520px){.perf{font-size:13px}.perf th,.perf td{padding:10px 4px}.perf thead th{font-size:14px}}
 

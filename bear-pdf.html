@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c0e0d">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body class="red">
 <header class="top"><div class="wrap">
@@ -69,6 +69,10 @@
 <tr><th scope="row">Memory with the document open</th><td>124 MiB</td><td>123 MiB</td><td class="best">58 MiB</td></tr>
 </tbody>
 </table>
+<div class="why">
+<p><strong>Why Bear PDF takes longer to open a file: a safety check.</strong> Before anything is shown, a second copy of the program reads the whole file under limits on memory and time, and the file is refused if that fails. On this 500-page file the check took about 1.5 of the 1.7 seconds. In a shorter test with a one-page file, Bear PDF showed the page in 0.29 s, against 0.22 s for Evince and 0.38 s for Okular.</p>
+<p><strong>Memory.</strong> Bear PDF draws its window with OpenGL. Without a graphics card that loads a software graphics driver, about 33 MiB of Bear PDF's figure here, which Evince does not load.</p>
+</div>
 <p class="note">Green marks the best result in each row. The document is 500 pages of text with one colored block on the first page. Okular and Evince are the versions Ubuntu 24.04 ships, not their newest releases. Median of five runs after a warm-up, each with fresh settings, measured on 2 January 2027: a virtual machine with 4 cores of an Intel Xeon at 2.1 GHz, 15 GB of memory, Ubuntu 24.04, and no graphics card, so all drawing is done by the processor. Numbers on your computer will differ, and Windows and macOS were not tested.</p>
 </div></section>
 <section class="detail" id="features"><div class="wrap">
