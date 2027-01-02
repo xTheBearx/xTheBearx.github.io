@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bear Torrent by xTheBearx</title>
+<meta name="description" content="Bear Torrent: security features, how they are tested, and what else it does.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xthebearx.github.io/bear-torrent.html">
+<meta property="og:title" content="Bear Torrent by xTheBearx">
+<meta property="og:description" content="Bear Torrent: security features, how they are tested, and what else it does.">
+<meta property="og:image" content="https://xthebearx.github.io/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0e0d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body class="blue">
+<header class="top"><div class="wrap">
+  <a class="site" href="./"><img src="favicon.svg" width="36" height="36" alt="">xTheBearx</a>
+  <nav aria-label="Pages"><a href="./">Apps</a><a href="developers.html">Developer tools</a><a class="pill" href="https://github.com/xTheBearx">GitHub</a></nav>
+</div></header>
+<main>
+<div class="hero wrap">
+  <img src="icons/bear-torrent.png" width="96" height="96" alt="">
+  <h1>Bear Torrent</h1>
+  <p class="sub">A BitTorrent client for Windows, macOS and Linux that waits for a VPN unless you tell it otherwise.</p>
+  <p class="go"><a class="btn" href="https://github.com/xTheBearx/bear-torrent/releases/latest">Download latest</a><a href="https://github.com/xTheBearx/bear-torrent">Source</a></p>
+  <figure class="shot single"><img src="shots/bear-torrent.png" width="960" height="568" alt="Bear Torrent listing three downloads in progress and one complete"></figure>
+</div>
+<section class="detail" id="security"><div class="wrap">
+  <h2>Security</h2>
+  <p class="how">Automated tests run on every change, on Linux x64. Releases are also tested on Linux ARM64, Windows x64 and Apple silicon Macs. Windows ARM64 and Intel Mac builds get no code tests.</p>
+  <p class="note">Based on the source code at commit <a href="https://github.com/xTheBearx/bear-torrent/tree/12a73488ef01657c5958470b6330117c6fe12510"><code>12a7348</code></a>; the latest release is v0.6.1. The tags say when each test is set to run, not that it passed.</p>
+  <div class="cards">
+<article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Waits for your VPN</h3><p>By default, transfers wait until a VPN connection is detected, use that connection, and wait again if it disappears.</p><h4>How it is tested</h4><ul class="checks">
+<li><b class="tag change">Tested on every change</b><p>Nothing starts until the chosen connection exists, and losing it never widens the choice.</p><p class=files><a href="https://github.com/xTheBearx/bear-torrent/blob/12a73488ef01657c5958470b6330117c6fe12510/src/engine.rs#L345"><code>nothing_starts_until_the_chosen_network_is_there</code></a> <a href="https://github.com/xTheBearx/bear-torrent/blob/12a73488ef01657c5958470b6330117c6fe12510/src/network.rs#L225"><code>a_missing_adapter_is_never_any_network</code></a> <a href="https://github.com/xTheBearx/bear-torrent/blob/12a73488ef01657c5958470b6330117c6fe12510/src/network.rs#L280"><code>only_a_vpn_is_the_default</code></a></p></li>
+</ul><p class="limit"><strong>Limits:</strong> No test checks that traffic really leaves through the VPN. Tracker names are looked up with your system’s DNS, and “Release notes” opens in your browser, outside the VPN. A VPN on your router or in a browser extension is not detected. Windows uses IPv4 only.</p></article>
+<article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Warns about programs</h3><p>Programs, scripts and documents that can carry macros are listed first. Disguised names such as photo.jpg.exe get a stronger warning.</p><h4>How it is tested</h4><ul class="checks">
+<li><b class="tag change">Tested on every change</b><p>Risky file types are recognised and counted.</p><p class=files><a href="https://github.com/xTheBearx/bear-torrent/blob/12a73488ef01657c5958470b6330117c6fe12510/src/safety/tests.rs#L112"><code>programs_are_recognised</code></a> <a href="https://github.com/xTheBearx/bear-torrent/blob/12a73488ef01657c5958470b6330117c6fe12510/src/transfer/preparation/tests.rs#L109"><code>risk_counts_include_only_selected_files</code></a></p></li>
+</ul><p class="limit"><strong>Limits:</strong> This looks at file names only. Bear Torrent does not scan for malware or look inside archives.</p></article>
+<article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Files stay in your download folder</h3><p>Blocks file names that would escape the chosen folder, deceptive characters and clashing names, and refuses to overwrite a larger existing file.</p><h4>How it is tested</h4><ul class="checks">
+<li><b class="tag change">Tested on every change</b><p>Dangerous names, Windows device names, clashes and existing files.</p><p class=files><a href="https://github.com/xTheBearx/bear-torrent/blob/12a73488ef01657c5958470b6330117c6fe12510/src/safety/tests.rs#L30"><code>dangerous_names_are_blocked</code></a> <a href="https://github.com/xTheBearx/bear-torrent/blob/12a73488ef01657c5958470b6330117c6fe12510/src/safety/tests.rs#L58"><code>windows_device_names_are_blocked</code></a> <a href="https://github.com/xTheBearx/bear-torrent/blob/12a73488ef01657c5958470b6330117c6fe12510/src/safety/tests.rs#L85"><code>existing_files_are_protected</code></a></p></li>
+</ul><p class="limit"><strong>Limits:</strong> The symbolic link test runs on Linux and macOS only.</p></article>
+<article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Nothing is saved until you approve it</h3><p>You see the file list first. Files you did not choose are left alone.</p><h4>How it is tested</h4><ul class="checks">
+<li><b class="tag change">Tested on every change</b><p>Unchosen files are never touched.</p><p class=files><a href="https://github.com/xTheBearx/bear-torrent/blob/12a73488ef01657c5958470b6330117c6fe12510/src/transfer/tests.rs#L312"><code>files_that_were_not_chosen_are_never_touched</code></a></p></li>
+</ul><p class="limit"><strong>Limits:</strong> Data shared with a skipped file may be stored temporarily.</p></article>
+<article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Downloads are checked</h3><p>Each piece is checked against the torrent’s checksums. A match does not mean a file is safe to open.</p><h4>How it is tested</h4><ul class="checks">
+<li><b class="tag change">Tested on every change</b><p>A damaged copy is repaired, and wrong data from a peer is refused.</p><p class=files><a href="https://github.com/xTheBearx/bear-torrent/blob/12a73488ef01657c5958470b6330117c6fe12510/src/transfer/tests.rs#L146"><code>loopback_transfer</code></a> <a href="https://github.com/xTheBearx/bear-torrent/blob/12a73488ef01657c5958470b6330117c6fe12510/src/transfer_v2_tests.rs#L369"><code>wrong_v2_data_from_a_peer_is_refused</code></a></p></li>
+</ul></article>
+<article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Updates are signed</h3><p>From 0.6.1, automatic installation requires a signed list of downloads and a matching SHA-256 checksum, fetched from GitHub over your chosen connection.</p><h4>How it is tested</h4><ul class="checks">
+<li><b class="tag change">Tested on every change</b><p>Any altered byte, unexpected package or foreign redirect is refused.</p><p class=files><a href="https://github.com/xTheBearx/bear-torrent/blob/12a73488ef01657c5958470b6330117c6fe12510/src/update/publisher.rs#L74"><code>signature_covers_every_byte_and_requires_the_publisher</code></a> <a href="https://github.com/xTheBearx/bear-torrent/blob/12a73488ef01657c5958470b6330117c6fe12510/src/update/fetch/tests.rs#L51"><code>only_exactly_the_released_file_is_kept</code></a> <a href="https://github.com/xTheBearx/bear-torrent/blob/12a73488ef01657c5958470b6330117c6fe12510/src/update/fetch/tests.rs#L109"><code>only_github_over_https_is_allowed</code></a></p></li>
+</ul><p class="limit"><strong>Limits:</strong> The Windows certificate is self-signed and the Mac app is not notarised.</p></article>
+<article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Hostile links and trackers</h3><p>Magnet links are reduced to the torrent identifier and supported trackers. Tracker replies are limited in size and frequency.</p><h4>How it is tested</h4><ul class="checks">
+<li><b class="tag change">Tested on every change</b><p>20,000 altered magnet links, and limits on tracker replies and redirects.</p><p class=files><a href="https://github.com/xTheBearx/bear-torrent/blob/12a73488ef01657c5958470b6330117c6fe12510/src/source.rs#L267"><code>mangled_links_are_refused_or_cleaned</code></a> <a href="https://github.com/xTheBearx/bear-torrent/blob/12a73488ef01657c5958470b6330117c6fe12510/vendor/librqbit-tracker-comms/src/guard.rs#L223"><code>replies_and_redirects_are_limited</code></a> <a href="https://github.com/xTheBearx/bear-torrent/blob/12a73488ef01657c5958470b6330117c6fe12510/vendor/librqbit-tracker-comms/src/guard.rs#L177"><code>only_plain_announces_reach_the_local_network</code></a></p></li>
+</ul><p class="limit"><strong>Limits:</strong> Other peers can still direct the app to greet addresses on your local network.</p></article>
+<article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Private logs and library checks</h3><p>The diagnostics log leaves out names, paths, links and addresses. Libraries are checked weekly against the OSV vulnerability database.</p><h4>How it is tested</h4><ul class="checks">
+<li><b class="tag change">Tested on every change</b><p>Error categories carry no paths or links.</p><p class=files><a href="https://github.com/xTheBearx/bear-torrent/blob/12a73488ef01657c5958470b6330117c6fe12510/src/diagnostics.rs#L114"><code>categories_exclude_paths_links_and_raw_errors</code></a></p></li>
+</ul><p class="limit"><strong>Limits:</strong> The log test does not cover every message. The weekly check does not block a release.</p></article>
+  </div>
+</div></section>
+<section class="detail" id="features"><div class="wrap">
+  <h2>Features</h2>
+  <ul class="list"><li>Magnet links and .torrent files, for BitTorrent v1, v2 and hybrid torrents</li><li>Choose which files to download before anything is saved</li><li>Pause, resume, sort and filter transfers</li><li>Download and upload speed limits</li><li>Resumes your list when you reopen it</li><li>Notifications when a download finishes or fails</li><li>Light and dark themes</li></ul>
+  <p class="note"><a href="https://github.com/xTheBearx/bear-torrent#readme">Read the full guide</a></p>
+  <nav class="chips" aria-label="Other apps"><a href="bear-player.html"><img src="icons/bear-player.png" width="32" height="32" alt="">Bear Player</a><a href="bear-pdf.html"><img src="icons/bear-pdf.png" width="32" height="32" alt="">Bear PDF</a></nav>
+</div></section>
+</main>
+<footer><div class="wrap"><span>xTheBearx</span><a href="https://github.com/xTheBearx?tab=repositories">All repositories on GitHub</a></div></footer>
+</body>
+</html>

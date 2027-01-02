@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bear Player by xTheBearx</title>
+<meta name="description" content="Bear Player: security features, how they are tested, and what else it does.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xthebearx.github.io/bear-player.html">
+<meta property="og:title" content="Bear Player by xTheBearx">
+<meta property="og:description" content="Bear Player: security features, how they are tested, and what else it does.">
+<meta property="og:image" content="https://xthebearx.github.io/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0e0d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body class="orange">
+<header class="top"><div class="wrap">
+  <a class="site" href="./"><img src="favicon.svg" width="36" height="36" alt="">xTheBearx</a>
+  <nav aria-label="Pages"><a href="./">Apps</a><a href="developers.html">Developer tools</a><a class="pill" href="https://github.com/xTheBearx">GitHub</a></nav>
+</div></header>
+<main>
+<div class="hero wrap">
+  <img src="icons/bear-player.png" width="96" height="96" alt="">
+  <h1>Bear Player</h1>
+  <p class="sub">A media player for Windows and Linux. It plays video, music, photos and playlists.</p>
+  <p class="go"><a class="btn" href="https://github.com/xTheBearx/bear-player/releases/latest">Download latest</a><a href="https://github.com/xTheBearx/bear-player">Source</a></p>
+  <figure class="shot single"><img src="shots/bear-player.png?v=0.6.7" width="1170" height="658" alt="Bear Player paused on an alpine lake, with seven videos in the queue"></figure>
+</div>
+<section class="detail" id="security"><div class="wrap">
+  <h2>Security</h2>
+  <p class="how">Automated tests run when a release is tagged, not on every change. They run on Windows x64 and Linux x64. Linux ARM64 runs only the core library tests, so the sandbox, update and playlist tests below are not run there.</p>
+  <p class="note">Based on the source code at commit <a href="https://github.com/xTheBearx/bear-player/tree/407689a76aeeba7a2d8c085cfdb7ed7969240429"><code>407689a</code></a>; the latest release is v0.6.8. The tags say when each test is set to run, not that it passed.</p>
+  <div class="cards">
+<article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Files are decoded in a restricted process</h3><p>By default, local files and finished downloads are decoded in a separate process with limited access. If that process cannot start, playback stops. On Linux it cannot open files, make network connections or start programs. On Windows it runs in an AppContainer with no capabilities. Both limit its memory to 3 GiB.</p><h4>How it is tested</h4><ul class="checks">
+<li><b class="tag release">Tested for each release</b><p>Linux x64: the decoder is refused a file, a network socket and memory beyond its limit.</p><p class=files><a href="https://github.com/xTheBearx/bear-player/blob/407689a76aeeba7a2d8c085cfdb7ed7969240429/src/isolation/linux.rs#L406"><code>only_the_supplied_file_and_threads_survive</code></a></p></li>
+<li><b class="tag release">Tested for each release</b><p>Windows: no capabilities, process and memory limits, and no reading of a neighbouring file.</p><p class=files><a href="https://github.com/xTheBearx/bear-player/blob/407689a76aeeba7a2d8c085cfdb7ed7969240429/src/isolation/windows/tests.rs#L78"><code>windows_decoder_isolation</code></a></p></li>
+<li><b class="tag hand">Tested by hand</b><p>Linux: malformed input, timeouts and cancelling.</p><p class=files><a href="https://github.com/xTheBearx/bear-player/blob/407689a76aeeba7a2d8c085cfdb7ed7969240429/src/engine/isolated/process_tests.rs"><code>process_tests.rs</code></a></p></li>
+</ul><p class="limit"><strong>Limits:</strong> Live streams, DVD titles, subtitles, playlists, chapter files and repairs are handled outside this process. So is video you choose to decode on the graphics card, and everything if you start the player in compatibility mode. The Windows test does not try a network connection.</p></article>
+<article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Updates are signed</h3><p>When you ask it to update, Bear Player checks the publisher’s signature on the list of downloads, then the version, size and SHA-256 checksum, before offering to open the installer.</p><h4>How it is tested</h4><ul class="checks">
+<li><b class="tag release">Tested for each release</b><p>Changing any byte of the signed list is rejected.</p><p class=files><a href="https://github.com/xTheBearx/bear-player/blob/407689a76aeeba7a2d8c085cfdb7ed7969240429/src/desktop/signature.rs#L247"><code>only_what_was_signed</code></a></p></li>
+<li><b class="tag release">Tested for each release</b><p>Updates are accepted only from the publisher, and the sources must agree.</p><p class=files><a href="https://github.com/xTheBearx/bear-player/blob/407689a76aeeba7a2d8c085cfdb7ed7969240429/src/desktop/updates.rs#L331"><code>only_the_publisher_supplies_updates</code></a> <a href="https://github.com/xTheBearx/bear-player/blob/407689a76aeeba7a2d8c085cfdb7ed7969240429/src/desktop/updates/manifest.rs#L164"><code>all_three_sources_must_agree</code></a></p></li>
+</ul><p class="limit"><strong>Limits:</strong> No test runs a real download and install from inside the app. The Windows certificate is self-signed, so Windows may warn you. Portable copies open the download page instead. The signature checking has had no outside audit that we know of.</p></article>
+<article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Damaged files</h3><p>Written mainly in Rust, with size and memory limits, and tested against cut-off and corrupted files.</p><h4>How it is tested</h4><ul class="checks">
+<li><b class="tag release">Tested for each release</b><p>Cut-off and altered PNG, GIF and video data.</p><p class=files><a href="https://github.com/xTheBearx/bear-player/blob/407689a76aeeba7a2d8c085cfdb7ed7969240429/tests/robustness.rs#L5"><code>truncation_and_mutated_payloads</code></a></p></li>
+<li><b class="tag hand">Tested by hand</b><p>Random damage, watching for crashes, hangs and memory use.</p><p class=files><a href="https://github.com/xTheBearx/bear-player/blob/407689a76aeeba7a2d8c085cfdb7ed7969240429/tests/hostile.py"><code>hostile.py</code></a></p></li>
+</ul><p class="limit"><strong>Limits:</strong> Some parts use unsafe Rust or third-party decoders. The damage tests use fixed inputs and there is no coverage-guided fuzzing.</p></article>
+<article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Playlists ask before going online</h3><p>The player asks before adding web addresses from a playlist. On Windows it also asks before reaching shares on other computers.</p><h4>How it is tested</h4><ul class="checks">
+<li><b class="tag release">Tested for each release</b><p>Network entries need your choice.</p><p class=files><a href="https://github.com/xTheBearx/bear-player/blob/407689a76aeeba7a2d8c085cfdb7ed7969240429/src/desktop/playlist.rs#L134"><code>playlist_network_entries_need_a_choice</code></a></p></li>
+<li><b class="tag release">Tested for each release</b><p>Windows: a local playlist cannot reach a share without consent.</p><p class=files><a href="https://github.com/xTheBearx/bear-player/blob/407689a76aeeba7a2d8c085cfdb7ed7969240429/src/desktop/playlist.rs#L149"><code>local_playlist_requires_consent_before_accessing_a_share</code></a></p></li>
+</ul></article>
+<article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Optional virus scan</h3><p>Off by default. When on, Microsoft Defender (Windows) or ClamAV (Linux) scans the file first, and a failed or missing scan blocks playback.</p><h4>How it is tested</h4><ul class="checks">
+<li><b class="tag release">Tested for each release</b><p>Only a successful scan lets a file through, using stand-in scanners.</p><p class=files><a href="https://github.com/xTheBearx/bear-player/blob/407689a76aeeba7a2d8c085cfdb7ed7969240429/src/antivirus.rs#L258"><code>only_successful_scans_are_accepted</code></a> <a href="https://github.com/xTheBearx/bear-player/blob/407689a76aeeba7a2d8c085cfdb7ed7969240429/src/antivirus.rs#L282"><code>stalled_or_cancelled_scans_are_terminated</code></a></p></li>
+<li><b class="tag hand">Tested by hand</b><p>A real ClamAV scan.</p><p class=files><a href="https://github.com/xTheBearx/bear-player/blob/407689a76aeeba7a2d8c085cfdb7ed7969240429/src/antivirus.rs#L229"><code>clamscan_checks_the_supplied_file</code></a></p></li>
+</ul><p class="limit"><strong>Limits:</strong> No automated test uses a real virus scanner. Subtitles, playlists and repairs are not scanned.</p></article>
+  </div>
+</div></section>
+<section class="detail" id="features"><div class="wrap">
+  <h2>Features</h2>
+  <ul class="list"><li>Plays MP4, MKV, WebM, MOV, AVI and more, plus MP3, FLAC, AAC, Ogg and Opus</li><li>Shows photos and slideshows, including HEIC, AVIF, WebP and JPEG XL</li><li>Opens M3U and PLS playlists</li><li>Split, Cinema and Compact layouts</li><li>Adjusts captions while you watch and saves clips</li><li>Recovers footage from damaged recordings into a separate copy</li><li>Saves a frame or a sheet of 12 previews</li></ul>
+  <p class="note"><a href="https://github.com/xTheBearx/bear-player#readme">Read the full guide</a></p>
+  <nav class="chips" aria-label="Other apps"><a href="bear-torrent.html"><img src="icons/bear-torrent.png" width="32" height="32" alt="">Bear Torrent</a><a href="bear-pdf.html"><img src="icons/bear-pdf.png" width="32" height="32" alt="">Bear PDF</a></nav>
+</div></section>
+</main>
+<footer><div class="wrap"><span>xTheBearx</span><a href="https://github.com/xTheBearx?tab=repositories">All repositories on GitHub</a></div></footer>
+</body>
+</html>

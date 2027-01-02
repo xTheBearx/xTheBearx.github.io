@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bear PDF by xTheBearx</title>
+<meta name="description" content="Bear PDF: security features, how they are tested, and what else it does.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xthebearx.github.io/bear-pdf.html">
+<meta property="og:title" content="Bear PDF by xTheBearx">
+<meta property="og:description" content="Bear PDF: security features, how they are tested, and what else it does.">
+<meta property="og:image" content="https://xthebearx.github.io/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c0e0d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body class="red">
+<header class="top"><div class="wrap">
+  <a class="site" href="./"><img src="favicon.svg" width="36" height="36" alt="">xTheBearx</a>
+  <nav aria-label="Pages"><a href="./">Apps</a><a href="developers.html">Developer tools</a><a class="pill" href="https://github.com/xTheBearx">GitHub</a></nav>
+</div></header>
+<main>
+<div class="hero wrap">
+  <img src="icons/bear-pdf.png" width="96" height="96" alt="">
+  <h1>Bear PDF</h1>
+  <p class="sub">A PDF viewer and editor for Windows, macOS and Linux. Your files stay on your computer.</p>
+  <p class="go"><a class="btn" href="https://github.com/xTheBearx/bear-pdf/releases/latest">Download latest</a><a href="https://github.com/xTheBearx/bear-pdf">Source</a></p>
+  <figure class="shot single"><img src="shots/bear-pdf.png" width="1280" height="800" alt="Bear PDF showing a marked-up bracket drawing"></figure>
+</div>
+<section class="detail" id="security"><div class="wrap">
+  <h2>Security</h2>
+  <p class="how">Most security tests are run by hand, not automatically. The release workflow checks update signing and installing, but does not run the tests of redaction, passwords, signatures or harmful files. This page covers the desktop app.</p>
+  <p class="note">Based on the source code at commit <a href="https://github.com/xTheBearx/bear-pdf/tree/721709286df62c3a3af14ce8f3c968293538b530"><code>7217092</code></a>; the latest release is v0.1.6. The tags say when each test is set to run, not that it passed.</p>
+  <div class="cards">
+<article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Redaction removes what is underneath</h3><p>Each redacted page is replaced by a picture with your marked areas blacked out.</p><h4>How it is tested</h4><ul class="checks">
+<li><b class="tag hand">Tested by hand</b><p>The redacted words and a form value are gone from the saved file.</p><p class=files><a href="https://github.com/xTheBearx/bear-pdf/blob/721709286df62c3a3af14ce8f3c968293538b530/crates/bear-pdf-core/tests/edits.rs#L205"><code>redaction_leaves_no_trace_of_the_words_or_field_values</code></a></p></li>
+</ul><p class="limit"><strong>Limits:</strong> The rest of the file is not searched for the same words. Title and author details, bookmarks and attachments are left as they are.</p></article>
+<article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Your documents stay with you</h3><p>Documents are processed on your computer. The app goes online when you check for updates, and to a time server only if you type one in while signing. That server gets a fingerprint of the signature, not your file.</p><h4>How it is tested</h4><ul class="checks">
+<li><b class="tag none">No automated test</b><p>No test proves the app makes no other connections.</p></li>
+</ul><p class="limit"><strong>Limits:</strong> A folder that syncs to a cloud service will still sync.</p></article>
+<article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Passwords</h3><p>Protect a PDF with a password using AES-256.</p><h4>How it is tested</h4><ul class="checks">
+<li><b class="tag hand">Tested by hand</b><p>Protect, unlock and keep a file’s limits.</p><p class=files><a href="https://github.com/xTheBearx/bear-pdf/blob/721709286df62c3a3af14ce8f3c968293538b530/crates/bear-pdf-core/tests/features.rs#L37"><code>password_protects_and_unlocks</code></a> <a href="https://github.com/xTheBearx/bear-pdf/blob/721709286df62c3a3af14ce8f3c968293538b530/crates/bear-pdf-core/tests/features.rs#L433"><code>a_password_keeps_its_limits</code></a></p></li>
+</ul><p class="limit"><strong>Limits:</strong> Limits on printing and copying are requests, and some readers ignore them.</p></article>
+<article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Signatures</h3><p>Sign with a certificate, and check whether signed content changed and whether your computer trusts the signer.</p><h4>How it is tested</h4><ul class="checks">
+<li><b class="tag hand">Tested by hand</b><p>Changes after signing are found, and trust needs a trusted authority.</p><p class=files><a href="https://github.com/xTheBearx/bear-pdf/blob/721709286df62c3a3af14ce8f3c968293538b530/crates/bear-pdf-core/tests/features.rs#L176"><code>signatures_hold_until_the_file_is_changed</code></a> <a href="https://github.com/xTheBearx/bear-pdf/blob/721709286df62c3a3af14ce8f3c968293538b530/crates/bear-pdf-core/tests/features.rs#L516"><code>a_signer_is_trusted_only_through_a_trusted_authority</code></a></p></li>
+</ul><p class="limit"><strong>Limits:</strong> Withdrawn (revoked) certificates are not detected. There are no tests with the Windows certificate store, macOS Keychain or hardware tokens.</p></article>
+<article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Scripts, links and attachments</h3><p>Scripts, actions and attachments are never run or opened. Links do nothing until you turn them on, and a web link asks first.</p><h4>How it is tested</h4><ul class="checks">
+<li><b class="tag hand">Tested by hand</b><p>Only pages and plain web addresses are offered as links.</p><p class=files><a href="https://github.com/xTheBearx/bear-pdf/blob/721709286df62c3a3af14ce8f3c968293538b530/crates/bear-pdf-core/tests/links.rs#L11"><code>links_go_to_pages_and_web_addresses_and_nowhere_else</code></a></p></li>
+<li><b class="tag none">No automated test</b><p>No test covers scripts or attachments.</p></li>
+</ul><p class="limit"><strong>Limits:</strong> They stay in the file when you save it, so another program may still act on them.</p></article>
+<article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Harmful files</h3><p>Before a file opens, a second copy of Bear PDF reads it with a limit on memory and time. A file that fails is refused.</p><h4>How it is tested</h4><ul class="checks">
+<li><b class="tag hand">Tested by hand</b><p>An ordinary file is allowed and a memory bomb is not.</p><p class=files><a href="https://github.com/xTheBearx/bear-pdf/blob/721709286df62c3a3af14ce8f3c968293538b530/crates/bear-pdf/tests/harmful_files.rs#L58"><code>an_ordinary_file_is_allowed_and_a_memory_bomb_is_not</code></a></p></li>
+</ul><p class="limit"><strong>Limits:</strong> This is not a sandbox or a virus scanner. A flaw that let a file run code would not be contained.</p></article>
+<article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Updates are signed</h3><p>From 0.1.6, updates from inside an installed copy check the publisher’s signature and the file’s SHA-256 checksum before installing.</p><h4>How it is tested</h4><ul class="checks">
+<li><b class="tag release">Tested for each release</b><p>The release’s download list is signed and verified, and the Windows upgrade is tried.</p><p class=files><a href="https://github.com/xTheBearx/bear-pdf/blob/721709286df62c3a3af14ce8f3c968293538b530/tools/tests/test_manifest.py"><code>test_manifest.py</code></a></p></li>
+<li><b class="tag hand">Tested by hand</b><p>The app rejects altered files and other publishers.</p><p class=files><a href="https://github.com/xTheBearx/bear-pdf/blob/721709286df62c3a3af14ce8f3c968293538b530/crates/bear-pdf/src/update/publisher.rs#L68"><code>signature_covers_every_byte_and_requires_the_publisher</code></a> <a href="https://github.com/xTheBearx/bear-pdf/blob/721709286df62c3a3af14ce8f3c968293538b530/crates/bear-pdf/src/update/fetch.rs#L192"><code>a_file_that_is_not_the_released_one_is_refused</code></a></p></li>
+</ul><p class="limit"><strong>Limits:</strong> No test has the app accept a real signed release from start to finish. The Windows certificate is self-signed and the Mac app is not notarised.</p></article>
+  </div>
+</div></section>
+<section class="detail" id="features"><div class="wrap">
+  <h2>Features</h2>
+  <ul class="list"><li>Edit a line of text, add pictures, draw, highlight and redact</li><li>Reorder, rotate, insert, extract and split pages</li><li>Fill in and create forms</li><li>Sign with a picture or a certificate</li><li>Revision clouds, comments, callouts and measuring to scale</li><li>Recognise text in scans</li><li>Compare two versions and reduce file size</li></ul>
+  <p class="note"><a href="https://github.com/xTheBearx/bear-pdf#readme">Read the full guide</a></p>
+  <nav class="chips" aria-label="Other apps"><a href="bear-player.html"><img src="icons/bear-player.png" width="32" height="32" alt="">Bear Player</a><a href="bear-torrent.html"><img src="icons/bear-torrent.png" width="32" height="32" alt="">Bear Torrent</a></nav>
+</div></section>
+</main>
+<footer><div class="wrap"><span>xTheBearx</span><a href="https://github.com/xTheBearx?tab=repositories">All repositories on GitHub</a></div></footer>
+</body>
+</html>
