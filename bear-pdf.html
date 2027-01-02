@@ -31,7 +31,7 @@
 <section class="detail" id="security"><div class="wrap">
   <h2>Security</h2>
   <p class="how">Most security tests are run by hand, not automatically. The release workflow checks update signing and installing, but does not run the tests of redaction, passwords, signatures or harmful files. This page covers the desktop app.</p>
-  <p class="note">Based on the source code at commit <a href="https://github.com/xTheBearx/bear-pdf/tree/721709286df62c3a3af14ce8f3c968293538b530"><code>7217092</code></a>; the latest release is v0.1.6. The tags say when each test is set to run, not that it passed.</p>
+  <p class="note">Based on the source code at commit <a href="https://github.com/xTheBearx/bear-pdf/tree/721709286df62c3a3af14ce8f3c968293538b530"><code>7217092</code></a>; the latest release is v0.1.7. The tags say when each test is set to run, not that it passed.</p>
   <div class="cards">
 <article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Redaction removes what is underneath</h3><p>Each redacted page is replaced by a picture with your marked areas blacked out.</p><h4>How it is tested</h4><ul class="checks">
 <li><b class="tag hand">Tested by hand</b><p>The redacted words and a form value are gone from the saved file.</p><p class=files><a href="https://github.com/xTheBearx/bear-pdf/blob/721709286df62c3a3af14ce8f3c968293538b530/crates/bear-pdf-core/tests/edits.rs#L205"><code>redaction_leaves_no_trace_of_the_words_or_field_values</code></a></p></li>

@@ -31,7 +31,7 @@
 <section class="detail" id="security"><div class="wrap">
   <h2>Security</h2>
   <p class="how">Automated tests run when a release is tagged, not on every change. They run on Windows x64 and Linux x64. Linux ARM64 runs only the core library tests, so the sandbox, update and playlist tests below are not run there.</p>
-  <p class="note">Based on the source code at commit <a href="https://github.com/xTheBearx/bear-player/tree/407689a76aeeba7a2d8c085cfdb7ed7969240429"><code>407689a</code></a>; the latest release is v0.6.8. The tags say when each test is set to run, not that it passed.</p>
+  <p class="note">Based on the source code at commit <a href="https://github.com/xTheBearx/bear-player/tree/407689a76aeeba7a2d8c085cfdb7ed7969240429"><code>407689a</code></a>; the latest release is v0.6.9. The tags say when each test is set to run, not that it passed.</p>
   <div class="cards">
 <article class="card"><h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Files are decoded in a restricted process</h3><p>By default, local files and finished downloads are decoded in a separate process with limited access. If that process cannot start, playback stops. On Linux it cannot open files, make network connections or start programs. On Windows it runs in an AppContainer with no capabilities. Both limit its memory to 3 GiB.</p><h4>How it is tested</h4><ul class="checks">
 <li><b class="tag release">Tested for each release</b><p>Linux x64: the decoder is refused a file, a network socket and memory beyond its limit.</p><p class=files><a href="https://github.com/xTheBearx/bear-player/blob/407689a76aeeba7a2d8c085cfdb7ed7969240429/src/isolation/linux.rs#L406"><code>only_the_supplied_file_and_threads_survive</code></a></p></li>
@@ -60,11 +60,11 @@
 <h2>Performance</h2>
 <p class="how">Playing the same 1080p video full screen, compared with two other open source players.</p>
 <table class="perf">
-<thead><tr><td></td><th scope="col">Bear Player 0.6.8</th><th scope="col">mpv 0.37.0</th><th scope="col">VLC 3.0.20</th></tr></thead>
+<thead><tr><td></td><th scope="col">Bear Player 0.6.9</th><th scope="col">mpv 0.37.0</th><th scope="col">VLC 3.0.20</th></tr></thead>
 <tbody>
-<tr><th scope="row">Time to first frame</th><td class="best">0.41 s</td><td>0.55 s</td><td>0.46 s</td></tr>
-<tr><th scope="row">Processor use while playing (100% is one core)</th><td>168%</td><td>99%</td><td class="best">94%</td></tr>
-<tr><th scope="row">Peak memory</th><td class="best">198 MiB</td><td>240 MiB</td><td>310 MiB</td></tr>
+<tr><th scope="row">Time to first frame</th><td class="best">0.41 s</td><td>0.57 s</td><td>0.50 s</td></tr>
+<tr><th scope="row">Processor use while playing (100% is one core)</th><td class="best">95%</td><td>107%</td><td>97%</td></tr>
+<tr><th scope="row">Peak memory</th><td class="best">165 MiB</td><td>215 MiB</td><td>273 MiB</td></tr>
 </tbody>
 </table>
 <p class="note">Green marks the best result in each row. The test video is H.264 with AAC sound, 30 frames a second; sound went to a silent output. Processor use and memory cover 30 seconds of playback and every process each player starts. mpv and VLC are the versions Ubuntu 24.04 ships, not their newest releases. Median of five runs after a warm-up, each with fresh settings, measured on 2 January 2027: a virtual machine with 4 cores of an Intel Xeon at 2.1 GHz, 15 GB of memory, Ubuntu 24.04, and no graphics card, so all drawing is done by the processor. Numbers on your computer will differ, and Windows and macOS were not tested.</p>
